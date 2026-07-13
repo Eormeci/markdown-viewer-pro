@@ -1,0 +1,168 @@
+{
+  "name": "markdown-viewer-pro",
+  "displayName": "Markdown Viewer Pro",
+  "description": "Fast, secure and practical live Markdown preview for VS Code.",
+  "version": "0.1.7",
+  "publisher": "Enhar",
+  "icon": "icon.png",
+  "author": "Enhar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Eormeci/markdown-viewer-pro.git"
+  },
+  "homepage": "https://github.com/Eormeci/markdown-viewer-pro#readme",
+  "bugs": {
+    "url": "https://github.com/Eormeci/markdown-viewer-pro/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "markdown",
+    "preview",
+    "viewer",
+    "gfm"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownViewerPro.openPreview",
+        "title": "Markdown Viewer Pro: Önizlemeyi Aç",
+        "category": "Markdown Viewer Pro",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "markdownViewerPro.openPreviewToSide",
+        "title": "Markdown Viewer Pro: Önizlemeyi Yanda Aç",
+        "category": "Markdown Viewer Pro",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "markdownViewerPro.exportHtml",
+        "title": "Markdown Viewer Pro: HTML Olarak Dışa Aktar",
+        "category": "Markdown Viewer Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "markdownViewerPro.openPreviewToSide",
+          "when": "editorLangId == markdown",
+          "group": "navigation@10"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "markdownViewerPro.openPreviewToSide",
+          "when": "editorLangId == markdown",
+          "group": "navigation@10"
+        },
+        {
+          "command": "markdownViewerPro.exportHtml",
+          "when": "editorLangId == markdown",
+          "group": "navigation@11"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "markdownViewerPro.openPreviewToSide",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "editorLangId == markdown"
+      }
+    ],
+    "configuration": {
+      "title": "Markdown Viewer Pro",
+      "properties": {
+        "markdownViewerPro.syncScroll": {
+          "type": "boolean",
+          "default": true,
+          "description": "Editör imleci hareket ettiğinde önizlemeyi ilgili satıra kaydırır."
+        },
+        "markdownViewerPro.showOutline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Önizleme açıldığında belge başlıklarını gösterir."
+        },
+        "markdownViewerPro.maxContentWidth": {
+          "type": "number",
+          "default": 980,
+          "minimum": 560,
+          "maximum": 1800,
+          "description": "Önizleme içeriğinin piksel cinsinden en büyük genişliği."
+        },
+        "markdownViewerPro.fontSize": {
+          "type": "number",
+          "default": 16,
+          "minimum": 12,
+          "maximum": 28,
+          "description": "Önizleme metninin piksel cinsinden boyutu."
+        },
+        "markdownViewerPro.wordsPerMinute": {
+          "type": "number",
+          "default": 220,
+          "minimum": 80,
+          "maximum": 600,
+          "description": "Tahmini okuma süresinde kullanılan dakikadaki kelime sayısı."
+        },
+        "markdownViewerPro.theme": {
+          "type": "string",
+          "default": "paper",
+          "enum": ["paper", "sepia", "cloud", "mint", "rose", "night"],
+          "enumDescriptions": [
+            "Beyaz, yüksek okunabilirlikli açık tema.",
+            "Gözü yormayan sıcak krem tonlu tema.",
+            "Serin ve nötr açık gri tema.",
+            "Yumuşak yeşil tonlu açık tema.",
+            "Yumuşak pembe tonlu açık tema.",
+            "Düşük ışık için koyu lacivert tema."
+          ],
+          "description": "Markdown önizlemesinin VS Code temasından bağımsız görünümü."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test": "vitest run",
+    "package": "npm run check && npm run test && npm run compile && vsce package --no-dependencies --allow-missing-repository",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "sanitize-html": "^2.17.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.15.0",
+    "@types/sanitize-html": "^2.16.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.6.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

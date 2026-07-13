@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.vsix
+.firecrawl/
+.codebase-memory/
+.DS_Store
+coverage/
