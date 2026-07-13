@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 0.1.8
+
+- README gerçek kullanım ekran görüntüleriyle baştan hazırlandı.
+- Önizlemeyi açma ve canlı yan yana kullanım akışı görsel olarak anlatıldı.
+- Bütün temel özellikleri deneyebileceğiniz örnek `test.md` belgesi eklendi.
+
 ## 0.1.7
 
 - Marketplace ve Extensions görünümü için proje logosu eklendi.
